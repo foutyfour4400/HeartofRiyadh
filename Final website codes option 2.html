@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saudi Pulse - Latest News & Updates</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Open+Sans:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --navy: #0A192F;
+            --light-navy: #112240;
+            --white: #FFFFFF;
+            --light-gray: #CCD6F6;
+            --accent: #64FFDA;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            direction: ltr;
+        }
+        
+        body[dir="rtl"] {
+            direction: rtl;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .banner-scroll {
+            animation: scroll 30s linear infinite;
+        }
+        
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .job-highlight {
+            border-left: 4px solid #64FFDA;
+            background: linear-gradient(90deg, rgba(10,25,47,0.1) 0%, rgba(255,255,255,0.1) 100%);
+        }
+        
+        .city-selector:hover .city-dropdown {
+            display: block;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Header with Language Selector -->
+    <header class="bg-[var(--navy)] text-white py-4 px-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                    <span class="text-[var(--navy)] font-bold text-xl">SP</span>
+                </div>
+                <h1 class="text-2xl font-bold" id="site-title">Saudi Pulse</h1>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <!-- City Selector -->
+                <div class="city-selector relative">
+                    <button class="bg-[var(--light-navy)] px-4 py-2 rounded-lg flex items-center space-x-2">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="current-city">Riyadh</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="city-dropdown absolute hidden mt-2 w-48 bg-white rounded-lg shadow-lg z-10">
+                        <div class="p-2">
+                            <input type="text" placeholder="Search city..." class="w-full px-3 py-2 border rounded-lg mb-2">
+                            <div class="space-y-1">
+                                <button class="w-full text-left px-3 py-2 hover:bg-gray-100 rounded" onclick="selectCity('Riyadh')">Riyadh</button>
+                                <button class="w-full text-left px-3 py-2 hover:bg-gray-100 rounded" onclick="selectCity('Jeddah')">Jeddah</button>
+                                <button class="w-full text-left px-3 py-2 hover:bg-gray-100 rounded" onclick="selectCity('Dammam')">Dammam</button>
+                                <button class="w-full text-left px-3 py-2 hover:bg-gray-100 rounded" onclick="selectCity('Mecca')">Mecca</button>
+                                <button class="w-full text-left px-3 py-2 hover:bg-gray-100 rounded" onclick="selectCity('Medina')">Medina</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Language Selector -->
+                <div class="flex space-x-2">
+                    <button onclick="changeLanguage('en')" class="px-4 py-2 bg-[var(--light-navy)] rounded-lg hover:bg-[var(--accent)] hover:text-[var(--navy)] transition-colors">
+                        English
+                    </button>
+                    <button onclick="changeLanguage('ar')" class="px-4 py-2 bg-[var(--light-navy)] rounded-lg hover:bg-[var(--accent)] hover:text-[var(--navy)] transition-colors">
+                        العربية
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-[var(--light-navy)] text-white py-3">
+        <div class="container mx-auto">
+            <div class="flex justify-center space-x-8">
+                <a href="#news" class="hover:text-[var(--accent)] transition-colors">News</a>
+                <a href="#entertainment" class="hover:text-[var(--accent)] transition-colors">Entertainment</a>
+                <a href="#jobs" class="hover:text-[var(--accent)] transition-colors">Jobs</a>
+                <a href="#promotions" class="hover:text-[var(--accent)] transition-colors">Promotions</a>
+                <a href="#events" class="hover:text-[var(--accent)] transition-colors">Events</a>
+                <a href="#contact" class="hover:text-[var(--accent)] transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Moving Banners -->
+    <div class="bg-[var(--navy)] text-white overflow-hidden">
+        <!-- Latest News Banner -->
+        <div class="border-b border-[var(--light-navy)]">
+            <div class="container mx-auto py-2">
+                <div class="flex items-center space-x-4">
+                    <span class="bg-[var(--accent)] text-[var(--navy)] px-3 py-1 rounded font-bold">BREAKING</span>
+                    <div class="overflow-hidden">
+                        <div class="banner-scroll whitespace-nowrap">
+                            <span class="inline-block mr-8">🚨 Saudi Arabia announces new economic reforms - </span>
+                            <span class="inline-block mr-8">📈 Stock market reaches new high - </span>
+                            <span class="inline-block mr-8">🎉 New entertainment district opening in Riyadh - </span>
+                            <span class="inline-block mr-8">👥 5000 new jobs announced in technology sector - </span>
+                            <span class="inline-block mr-8">🛍️ Major supermarket chains announce Ramadan promotions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Updates Banner -->
+        <div class="border-b border-[var(--light-navy)]">
+            <div class="container mx-auto py-2">
+                <div class="flex items-center space-x-4">
+                    <span class="bg-[var(--accent)] text-[var(--navy)] px-3 py-1 rounded font-bold">MARKETS</span>
+                    <div class="overflow-hidden">
+                        <div class="banner-scroll whitespace-nowrap">
+                            <span class="inline-block mr-8">TASI: 12,345.67 (+1.23%) - </span>
+                            <span class="inline-block mr-8">USD/SAR: 3.75 (0.00%) - </span>
+                            <span class="inline-block mr-8">EUR/SAR: 4.12 (-0.15%) - </span>
+                            <span class="inline-block mr-8">Oil: $85.42 (+2.1%) - </span>
+                            <span class="inline-block mr-8">Gold: $2,045.30 (-0.3%)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Jobs Banner -->
+        <div>
+            <div class="container mx-auto py-2">
+                <div class="flex items-center space-x-4">
+                    <span class="bg-[var(--accent)] text-[var(--navy)] px-3 py-1 rounded font-bold">JOBS</span>
+                    <div class="overflow-hidden">
+                        <div class="banner-scroll whitespace-nowrap">
+                            <span class="inline-block mr-8">💼 Senior Software Engineer - Riyadh - Apply Now! - </span>
+                            <span class="inline-block mr-8">🏥 Healthcare Professionals - Multiple Cities - </span>
+                            <span class="inline-block mr-8">👨‍💼 Project Managers - NEOM Project - </span>
+                            <span class="inline-block mr-8">👩‍🏫 Education Sector - 200+ Teaching Positions - </span>
+                            <span class="inline-block mr-8">🔧 Technical Roles - Qiddiya Entertainment City</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto py-8 px-4">
+        <!-- News Section -->
+        <section id="news" class="mb-12">
+            <h2 class="text-3xl font-bold text-[var(--navy)] mb-6 border-b-2 border-[var(--accent)] pb-2">Latest News</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- News Card 1 -->
+                <div class="news-card bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/645fbc7b-0465-40e3-bdc2-d8e90feab3e3.png" alt="Modern Riyadh skyline with futuristic architecture and Kingdom Tower illuminated at dusk" class="w-full h-full object-cover" onerror="this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/857171fb-c599-4b7f-b6be-9c96b656c592.png/0A192F/FFFFFF?text=News+Image'">
+                    </div>
+                    <div class="p-4">
+                        <span class="text-sm text-[var(--accent)] font-semibold">ECONOMY</span>
+                        <h3 class="text-xl font-bold text-[var(--navy)] mt-2">Saudi Economy Grows 3.2% in Q4 2024</h3>
+                        <p class="text-gray-600 mt-2">Latest economic indicators show strong growth across non-oil sectors with significant contributions from tourism and entertainment.</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-sm text-gray-500">2 hours ago</span>
+                            <a href="#" class="text-[var(--navy)] hover:text-[var(--accent)] font-semibold">Read More →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- News Card 2 -->
+                <div class="news-card bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7d4f30ca-d691-42a8-b38b-a36a203ffdc8.png" alt="Expatriate family enjoying cultural festival in Saudi Arabia with traditional decorations" class="w-full h-full object-cover" onerror="this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1ef8b155-b380-4b84-8dec-7eb024972a72.png'">
+                    </div>
+                    <div class="p-4">
+                        <span class="text-sm text-[var(--accent)] font-semibold">EXPAT NEWS</span>
+                        <h3 class="text-xl font-bold text-[var(--navy)] mt-2">New Residency Reforms for Expatriates</h3>
+                        <p class="text-gray-600 mt-2">Government announces streamlined visa processes and new benefits for foreign workers as part of Vision 2030 initiatives.</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-sm text-gray-500">5 hours ago</span>
+                            <a href="#" class="text-[var(--navy)] hover:text-[var(--accent)] font-semibold">Read More →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- News Card 3 -->
+                <div class="news-card bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4426dac9-4ada-4cb6-8a90-5709d7242abe.png" alt="Construction site of Qiddiya entertainment megaproject with cranes and modern architecture" class="w-full h-full object-cover" onerror="this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7d7b242f-a574-453b-b2a8-aad09d8ea038.png'">
+                    </div>
+                    <div class="p-4">
+                        <span class="text-sm text-[var(--accent)] font-semibold">DEVELOPMENT</span>
+                        <h3 class="text-xl font-bold text-[var(--navy)] mt-2">Qiddiya Project 65% Complete</h3>
+                        <p class="text-gray-600 mt-2">Massive entertainment city on track for 2025 opening, creating thousands of jobs and new tourism opportunities.</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-sm text-gray-500">1 day ago</span>
+                            <a href="#" class="text-[var(--navy)] hover:text-[var(--accent)] font-semibold">Read More →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Jobs Section -->
+        <section id="jobs" class="mb-12">
+            <h2 class="text-3xl font-bold text-[var(--navy)] mb-6 border-b-2 border-[var(--accent)] pb-2">Featured Job Opportunities</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Job Card 1 -->
+                <div class="job-highlight bg-white rounded-lg shadow-md p-6 border-l-4 border-[var(--accent)]">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-sm bg-[var(--accent)] text-[var(--navy)] px-3 py-1 rounded-full font-semibold">URGENT</span>
+                            <h3 class="text-xl font-bold text-[var(--navy)] mt-2">Senior Software Engineer</h3>
+                            <p class="text-gray-600">Riyadh • Full-time • 15,000-25,000 SAR</p>
+                        </div>
+                        <span class="text-sm text-[var(--accent)] font-semibold">NEW</span>
+                    </div>
+                    <p class="text-gray-700 mt-3">Leading tech company seeks experienced software engineers with expertise in cloud technologies and AI development.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Posted 2 days ago</span>
+                        <button class="bg-[var(--navy)] text-white px-4 py-2 rounded-lg hover:bg-[var(--accent)] hover:text-[var(--navy)] transition-colors">
+                            Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job Card 2 -->
+                <div class="job-highlight bg-white rounded-lg shadow-md p-6 border-l-4 border-[var(--accent)]">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-sm bg-[var(--accent)] text-[var(--navy)] px-3 py-1 rounded-full font-semibold">HEALTHCARE</span>
+                            <h3 class="text-xl font-bold text-[var(--navy)] mt-2">Medical Consultants</h3>
+                            <p class="text-gray-600">Multiple Cities • Full-time • Competitive Package</p>
+                        </div>
+                        <span class="text-sm text-[var(--accent)] font-semibold">50+ POSITIONS</span>
+                    </div>
+                    <p class="text-gray-700 mt-3">Various healthcare facilities across Saudi Arabia seeking qualified medical consultants and specialists.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-sm text-gray-500">Posted 1 week ago</span>
+                        <button class="bg-[var(--navy)] text-white px-4 py-2 rounded-lg hover:bg-[var(--accent)] hover:text-[var(--navy)] transition-colors">
+                            Apply Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promotions Section -->
+        <section id="promotions" class="mb-12">
+            <h2 class="text-3xl font-bold text-[var(--navy)] mb-6 border-b-2 border-[var(--accent)] pb-2">Latest Promotions & Offers</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Promotion 1 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-32 bg-gradient-to-r from-[var(--navy)] to-[var(--light-navy)] flex items-center justify-center">
+                        <span class="text-white text-xl font-bold">30% OFF</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-[var(--navy)]">Carrefour Ramadan Sale</h3>
+                        <p class="text-sm text-gray-600">Valid until March 30, 2024</p>
+                    </div>
+                </div>
+
+                <!-- Promotion 2 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-32 bg-gradient-to-r from-[var(--accent)] to-teal-400 flex items-center justify-center">
+                        <span class="text-[var(--navy)] text-xl font-bold">BUY 2 GET 1</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-[var(--navy)]">Panda Supermarkets</h3>
+                        <p class="text-sm text-gray-600">On selected grocery items</p>
+                    </div>
+                </div>
+
+                <!-- Promotion 3 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-32 bg-gradient-to-r from-orange-400 to-red-400 flex items-center justify-center">
+                        <span class="text-white text-xl font-bold">50% OFF</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-[var(--navy)]">Entertainment Events</h3>
+                        <p class="text-sm text-gray-600">Selected shows and concerts</p>
+                    </div>
+                </div>
+
+                <!-- Promotion 4 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-32 bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center">
+                        <span class="text-white text-xl font-bold">FREE DELIVERY</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-[var(--navy)]">Online Shopping</h3>
+                        <p class="text-sm text-gray-600">Orders over 200 SAR</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="mb-12">
+            <h2 class="text-3xl font-bold text-[var(--navy)] mb-6 border-b-2 border-[var(--accent)] pb-2">Contact Us</h2>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <form class="space-y-4">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-[var(--navy)] mb-1">Full Name</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-[var(--navy)] mb-1">Email Address</label>
+                            <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-[var(--navy)] mb-1">Phone Number</label>
+                            <input type="tel" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-[var(--navy)] mb-1">Subject</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+                                <option>General Inquiry</option>
+                                <option>Job Application</option>
+                                <option>News Submission</option>
+                                <option>Advertisement</option>
+                                <option>Technical Support</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-[var(--navy)] mb-1">Message</label>
+                        <textarea rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"></textarea>
+                    </div>
+                    <button type="submit" class="bg-[var(--navy)] text-white px-6 py-3 rounded-lg hover:bg-[var(--accent)] hover:text-[var(--navy)] transition-colors font-semibold">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Government Services Links -->
+    <div class="bg-gray-100 py-8">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl font-bold text-[var(--navy)] mb-6 text-center">Government Services & Resources</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <a href="#" class="bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow text-center">
+                    <i class="fas fa-passport text-3xl text-[var(--navy)] mb-2"></i>
+                    <h3 class="font-semibold text-[var(--navy)]">Absher Services</h3>
+                    <p class="text-sm text-gray-600">Government portal for citizens and residents</p>
+                </a>
+                <a href="#" class="bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow text-center">
+                    <i class="fas fa-building text-3xl text-[var(--navy)] mb-2"></i>
+                    <h3 class="font-semibold text-[var(--navy)]">Ministry of Interior</h3>
+                    <p class="text-sm text-gray-600">Visa and residency services</p>
+                </a>
+                <a href="#" class="bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow text-center">
+                    <i class="fas fa-briefcase text-3xl text-[var(--navy)] mb-2"></i>
+                    <h3 class="font-semibold text-[var(--navy)]">Ministry of Human Resources</h3>
+                    <p class="text-sm text-gray-600">Employment and labor services</p>
+                </a>
+                <a href="#" class="bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow text-center">
+                    <i class="fas fa-heartbeat text-3xl text-[var(--navy)] mb-2"></i>
+                    <h3 class="font-semibold text-[var(--navy)]">Ministry of Health</h3>
+                    <p class="text-sm text-gray-600">Healthcare services and information</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[var(--navy)] text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Saudi Pulse</h3>
+                    <p class="text-gray-300">Your comprehensive source for the latest news, events, and opportunities in Saudi Arabia.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#news" class="text-gray-300 hover:text-[var(--accent)]">News</a></li>
+                        <li><a href="#jobs" class="text-gray-300 hover:text-[var(--accent)]">Jobs</a></li>
+                        <li><a href="#events" class="text-gray-300 hover:text-[var(--accent)]">Events</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-[var(--accent)]">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Connect With Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-[var(--accent)]"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-[var(--accent)]"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-[var(--accent)]"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-[var(--accent)]"><i class="fab fa-linkedin fa-lg"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Newsletter</h3>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-3 py-2 rounded-l-lg w-full">
+                        <button class="bg-[var(--accent)] text-[var(--navy)] px-4 py-2 rounded-r-lg font-semibold">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-300">
+                <p>© 2024 Saudi Pulse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language translation functionality
+        function changeLanguage(lang) {
+            const translations = {
+                'en': {
+                    'site-title': 'Saudi Pulse',
+                    'current-city': 'Riyadh',
+                    // Add more translations as needed
+                },
+                'ar': {
+                    'site-title': 'نبض السعودية',
+                    'current-city': 'الرياض',
+                    // Add Arabic translations
+                }
+            };
+
+            document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+
+            // Update all translatable elements
+            Object.keys(translations[lang]).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+        }
+
+        // City selection functionality
+        function selectCity(city) {
+            document.getElementById('current-city').textContent = city;
+            // Here you would typically filter content based on selected city
+            alert(`Content filtered for: ${city}`);
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView
